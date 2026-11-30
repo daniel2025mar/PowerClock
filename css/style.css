@@ -1,0 +1,1688 @@
+/* =====================================================
+   POWER CLOCK
+   CONTROLE DE PONTO INTELIGENTE
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* =====================================================
+   VARIÁVEIS
+===================================================== */
+
+:root {
+    --bg: #0d0d10;
+    --panel: #17171c;
+    --panel2: #202027;
+
+    --red: #e21b2d;
+    --red2: #ff3446;
+
+    --text: #f5f5f7;
+    --muted: #92929d;
+    --border: #2b2b33;
+
+    --green: #42c987;
+
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: 'Inter', system-ui, sans-serif;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =====================================================
+   CONTAINER PRINCIPAL
+===================================================== */
+
+.app-shell {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 24px 26px calc(120px + var(--safe-bottom));
+}
+
+
+/* =====================================================
+   CABEÇALHO
+===================================================== */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 0 26px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* =====================================================
+   LOGOTIPO
+===================================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+
+/* SÍMBOLO */
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #f52b3e,
+        #a90015
+    );
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+
+    box-shadow: 0 7px 24px #e21b2d35;
+}
+
+
+/* RELÓGIO */
+
+.mark-clock {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+
+/* CHECK */
+
+.mark-check {
+    position: absolute;
+
+    right: -2px;
+    bottom: -2px;
+
+    background: #15151a;
+    border: 2px solid #15151a;
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+
+    width: 17px;
+    height: 17px;
+
+    display: grid;
+    place-items: center;
+}
+
+
+/* =====================================================
+   NOME POWER CLOCK
+===================================================== */
+
+.brand-name {
+    font-size: 22px;
+    letter-spacing: -1px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: white;
+}
+
+.brand-name b {
+    color: var(--red2);
+}
+
+
+/* SUBTÍTULO */
+
+.brand-info {
+    min-width: 0;
+}
+
+.brand-info small {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+
+    color: var(--muted);
+
+    display: block;
+
+    margin-top: 2px;
+}
+
+
+/* =====================================================
+   BOTÃO NOTIFICAÇÕES
+===================================================== */
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border);
+
+    background: var(--panel);
+
+    border-radius: 12px;
+
+    color: white;
+
+    font-size: 20px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.icon-button:hover {
+    background: var(--panel2);
+}
+
+.icon-button:active {
+    transform: scale(0.96);
+}
+
+
+/* BOLINHA NOTIFICAÇÃO */
+
+.notification-dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--red2);
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    right: 9px;
+    top: 8px;
+}
+
+
+/* =====================================================
+   BOAS-VINDAS
+===================================================== */
+
+.welcome {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 28px 0 22px;
+}
+
+
+/* IDENTIFICAÇÃO */
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: var(--red2);
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+
+/* TÍTULO */
+
+.welcome h1 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+
+    margin-bottom: 7px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* TEXTO AUXILIAR */
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   AVATAR
+===================================================== */
+
+.avatar {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: #2a2023;
+
+    border: 1px solid #54232a;
+
+    color: #ff7784;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   CARD DO RELÓGIO
+===================================================== */
+
+.clock-card {
+    background: linear-gradient(
+        120deg,
+        #1b1b21,
+        #19191e 70%,
+        #25171b
+    );
+
+    border: 1px solid #343039;
+
+    border-radius: 22px;
+
+    padding: 24px 26px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* EFEITO DECORATIVO */
+
+.clock-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid #e21b2d15;
+
+    border-radius: 50%;
+
+    right: -110px;
+    top: -150px;
+
+    box-shadow:
+        0 0 0 35px #e21b2d08,
+        0 0 0 70px #e21b2d05;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   TEXTO SUPERIOR DO RELÓGIO
+===================================================== */
+
+.clock-top {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: #c2c2ca;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* INDICADOR ONLINE */
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow: 0 0 9px #42c987;
+}
+
+
+/* TEXTO AO VIVO */
+
+.clock-label {
+    margin-left: auto;
+
+    color: var(--green);
+
+    font-size: 9px;
+    letter-spacing: 0.8px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   HORÁRIO DIGITAL
+===================================================== */
+
+.time {
+    font-size: clamp(42px, 8vw, 66px);
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin: 13px 0 2px;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+    line-height: 1.15;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================================
+   DATA
+===================================================== */
+
+.date {
+    font-size: 13px;
+
+    color: #c1c1c9;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================================
+   DIVISÓRIA
+===================================================== */
+
+.clock-divider {
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 22px 0 17px;
+}
+
+
+/* =====================================================
+   INFORMAÇÕES DO RELÓGIO
+===================================================== */
+
+.clock-bottom {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+/* =====================================================
+   HORAS TRABALHADAS
+===================================================== */
+
+.clock-bottom strong {
+    display: block;
+
+    font-size: 20px;
+
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   PROGRESSO
+===================================================== */
+
+.progress-wrap {
+    width: min(280px, 48%);
+
+    min-width: 0;
+}
+
+
+/* BARRA */
+
+.progress {
+    height: 7px;
+
+    background: #35353d;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    margin-bottom: 8px;
+}
+
+
+/* PROGRESSO INTERNO */
+
+.progress span {
+    display: block;
+
+    height: 100%;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--red),
+        #ff6471
+    );
+
+    border-radius: 10px;
+
+    transition: width 0.3s;
+}
+
+
+/* =====================================================
+   TEXTOS PEQUENOS
+===================================================== */
+
+.small {
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   TÍTULOS DAS SEÇÕES
+===================================================== */
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 27px 0 14px;
+
+    gap: 10px;
+}
+
+
+/* TÍTULO */
+
+.section-heading h2 {
+    font-size: 17px;
+
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   STATUS DO PRÓXIMO REGISTRO
+===================================================== */
+
+.status-pill {
+    border: 1px solid #51252b;
+
+    background: #2a171b;
+
+    color: #ff7b86;
+
+    border-radius: 999px;
+
+    padding: 8px 11px;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   ÁREA DE REGISTRO
+===================================================== */
+
+.punch-grid {
+    width: 100%;
+}
+
+
+/* =====================================================
+   BOTÃO REGISTRAR PONTO
+===================================================== */
+
+.punch-button {
+    width: 100%;
+
+    min-height: 104px;
+
+    border: 0;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        115deg,
+        #e31b2d,
+        #b90b20
+    );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    text-align: left;
+
+    padding: 20px 22px;
+
+    gap: 16px;
+
+    box-shadow: 0 12px 26px #e21b2d24;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        filter 0.15s;
+}
+
+
+/* EFEITO HOVER */
+
+.punch-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+
+/* EFEITO AO CLICAR */
+
+.punch-button:active {
+    transform: scale(0.99);
+}
+
+
+/* =====================================================
+   ÍCONE DO BOTÃO
+===================================================== */
+
+.punch-icon {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    border-radius: 15px;
+
+    background: #ffffff20;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 29px;
+}
+
+
+/* =====================================================
+   CONTEÚDO DO BOTÃO
+===================================================== */
+
+.punch-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+/* TEXTO PRINCIPAL */
+
+.punch-label {
+    font-size: 17px;
+
+    font-weight: 750;
+
+    display: block;
+}
+
+
+/* TEXTO SECUNDÁRIO */
+
+.punch-sub {
+    font-size: 11px;
+
+    opacity: 0.8;
+
+    display: block;
+
+    margin-top: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   BOTÃO LIMPAR TESTE
+===================================================== */
+
+.text-button {
+    background: transparent;
+
+    color: #ff6471;
+
+    border: 0;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.text-button:hover {
+    color: white;
+}
+
+
+/* =====================================================
+   CARD HISTÓRICO
+===================================================== */
+
+.history-card {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    width: 100%;
+}
+
+
+/* =====================================================
+   LISTA DE REGISTROS
+===================================================== */
+
+.history-list {
+    padding: 6px 18px;
+}
+
+
+/* =====================================================
+   ESTADO VAZIO
+===================================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 27px 12px;
+
+    color: var(--muted);
+}
+
+
+/* ÍCONE VAZIO */
+
+.empty-icon {
+    font-size: 26px;
+
+    color: #555560;
+
+    margin-bottom: 8px;
+}
+
+
+/* MENSAGEM */
+
+.empty-state p {
+    font-size: 12px;
+
+    margin-bottom: 5px;
+}
+
+
+/* TEXTO AUXILIAR */
+
+.empty-state small {
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   ITEM DO HISTÓRICO
+===================================================== */
+
+.record {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* ÚLTIMO ITEM */
+
+.record:last-child {
+    border-bottom: 0;
+}
+
+
+/* =====================================================
+   ÍCONE DO REGISTRO
+===================================================== */
+
+.record-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #28282f;
+
+    display: grid;
+    place-items: center;
+
+    color: #ff6672;
+}
+
+
+/* =====================================================
+   INFORMAÇÕES DO REGISTRO
+===================================================== */
+
+.record-info {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* NOME DO REGISTRO */
+
+.record-info strong {
+    font-size: 12px;
+
+    display: block;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* DETALHES */
+
+.record-info small {
+    font-size: 10px;
+
+    color: var(--muted);
+
+    display: block;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   HORÁRIO DO REGISTRO
+===================================================== */
+
+.record-time {
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   RESUMO INFERIOR
+===================================================== */
+
+.summary-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 16px 18px;
+
+    background: #1d1d23;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* =====================================================
+   ITENS RESUMO
+===================================================== */
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+/* VALORES */
+
+.summary-row strong {
+    display: block;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   MENU INFERIOR
+===================================================== */
+
+.bottom-nav {
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    background: #131317ed;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: clamp(20px, 7vw, 70px);
+
+    padding: 12px 10px calc(12px + var(--safe-bottom));
+
+    z-index: 100;
+
+    width: 100%;
+}
+
+
+/* ITEM DO MENU */
+
+.nav-item {
+    color: #777781;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    min-width: 48px;
+
+    flex: 0 1 auto;
+
+    transition: color 0.2s;
+}
+
+
+/* ÍCONES */
+
+.nav-item span {
+    font-size: 19px;
+}
+
+
+/* ITEM ATIVO */
+
+.nav-item.active {
+    color: #ff4658;
+}
+
+
+/* =====================================================
+   NOTIFICAÇÃO TEMPORÁRIA
+===================================================== */
+
+.toast {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: calc(95px + var(--safe-bottom));
+
+    transform: translate(-50%, 20px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    background: #28282e;
+
+    border: 1px solid #3b3b44;
+
+    color: white;
+
+    padding: 11px 16px;
+
+    border-radius: 12px;
+
+    font-size: 12px;
+
+    transition: 0.25s;
+
+    z-index: 200;
+
+    white-space: normal;
+
+    width: max-content;
+
+    max-width: calc(100% - 32px);
+
+    text-align: center;
+}
+
+
+/* TOAST VISÍVEL */
+
+.toast.show {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE - COMPUTADOR
+===================================================== */
+
+@media (min-width: 760px) {
+
+    .app-shell {
+        padding-top: 28px;
+    }
+
+    .punch-button {
+        max-width: 550px;
+    }
+
+    .history-card {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE - TABLETS
+===================================================== */
+
+@media (max-width: 759px) {
+
+    .app-shell {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .clock-card {
+        padding: 23px;
+    }
+
+    .time {
+        font-size: clamp(44px, 9vw, 60px);
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE - CELULAR
+===================================================== */
+
+@media (max-width: 560px) {
+
+    /* CONTAINER */
+
+    .app-shell {
+        padding: 16px 16px calc(115px + var(--safe-bottom));
+    }
+
+
+    /* CABEÇALHO */
+
+    .topbar {
+        padding: 5px 0 19px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-mark {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 12px;
+    }
+
+    .mark-clock {
+        font-size: 25px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+        letter-spacing: -0.8px;
+    }
+
+    .brand-info small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .icon-button {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 11px;
+    }
+
+
+    /* BOAS-VINDAS */
+
+    .welcome {
+        margin: 22px 0 17px;
+        gap: 10px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        margin-bottom: 6px;
+    }
+
+    .welcome h1 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+    }
+
+    .muted {
+        font-size: 12px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+
+    /* RELÓGIO */
+
+    .clock-card {
+        padding: 19px 17px;
+        border-radius: 19px;
+    }
+
+    .clock-top {
+        font-size: 9px;
+        letter-spacing: 1px;
+        gap: 6px;
+    }
+
+    .clock-label {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .time {
+        font-size: clamp(42px, 12vw, 52px);
+        letter-spacing: 0;
+        margin: 13px 0 4px;
+    }
+
+    .date {
+        font-size: 12px;
+    }
+
+
+    /* DIVISÓRIA */
+
+    .clock-divider {
+        margin: 18px 0 15px;
+    }
+
+
+    /* INFORMAÇÕES */
+
+    .clock-bottom {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .clock-bottom strong {
+        font-size: 18px;
+    }
+
+
+    /* PROGRESSO */
+
+    .progress-wrap {
+        width: 46%;
+    }
+
+    .progress {
+        height: 6px;
+        margin-bottom: 6px;
+    }
+
+
+    /* SEÇÕES */
+
+    .section-heading {
+        margin-top: 23px;
+        margin-bottom: 12px;
+        gap: 8px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+
+    /* STATUS */
+
+    .status-pill {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+
+
+    /* BOTÃO PONTO */
+
+    .punch-button {
+        min-height: 88px;
+        padding: 15px;
+
+        gap: 12px;
+
+        border-radius: 16px;
+    }
+
+    .punch-icon {
+        width: 44px;
+        height: 44px;
+
+        border-radius: 13px;
+
+        font-size: 25px;
+    }
+
+    .punch-label {
+        font-size: 15px;
+    }
+
+    .punch-sub {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+
+    /* HISTÓRICO */
+
+    .history-card {
+        border-radius: 15px;
+    }
+
+    .history-list {
+        padding: 6px 14px;
+    }
+
+    .record {
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+    .record-icon {
+        width: 32px;
+        height: 32px;
+
+        border-radius: 9px;
+    }
+
+    .record-info strong {
+        font-size: 11px;
+    }
+
+    .record-info small {
+        font-size: 9px;
+    }
+
+    .record-time {
+        font-size: 12px;
+    }
+
+
+    /* RESUMO */
+
+    .summary-row {
+        gap: 6px;
+        padding: 13px 10px;
+    }
+
+    .summary-item {
+        flex: 1;
+    }
+
+    .summary-row .small {
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .summary-row strong {
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+
+    /* MENU INFERIOR */
+
+    .bottom-nav {
+        gap: 0;
+
+        justify-content: space-around;
+
+        padding: 11px 5px calc(10px + var(--safe-bottom));
+    }
+
+    .nav-item {
+        min-width: 0;
+        flex: 1;
+
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .nav-item span {
+        font-size: 20px;
+    }
+
+
+    /* NOTIFICAÇÃO */
+
+    .toast {
+        bottom: calc(85px + var(--safe-bottom));
+        font-size: 11px;
+        padding: 10px 14px;
+    }
+
+}
+
+
+/* =====================================================
+   CELULARES PEQUENOS
+   320px A 380px
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .app-shell {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+
+    /* MARCA */
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .mark-clock {
+        font-size: 22px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .brand-info small {
+        font-size: 6px;
+        letter-spacing: 0.7px;
+    }
+
+    .icon-button {
+        width: 35px;
+        height: 35px;
+    }
+
+
+    /* BOAS-VINDAS */
+
+    .welcome h1 {
+        font-size: 19px;
+    }
+
+    .welcome .muted {
+        font-size: 11px;
+    }
+
+    .avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+
+    /* RELÓGIO */
+
+    .clock-card {
+        padding: 17px 14px;
+    }
+
+    .clock-top {
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    .clock-label {
+        font-size: 7px;
+    }
+
+    .time {
+        font-size: clamp(38px, 12vw, 45px);
+    }
+
+    .date {
+        font-size: 11px;
+    }
+
+    .clock-bottom {
+        gap: 8px;
+    }
+
+    .clock-bottom strong {
+        font-size: 16px;
+    }
+
+    .progress-wrap {
+        width: 43%;
+    }
+
+
+    /* SEÇÕES */
+
+    .section-heading h2 {
+        font-size: 15px;
+    }
+
+    .status-pill {
+        font-size: 8px;
+        padding: 6px 8px;
+    }
+
+
+    /* REGISTRO */
+
+    .punch-button {
+        padding: 13px;
+        gap: 10px;
+        min-height: 82px;
+    }
+
+    .punch-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 23px;
+    }
+
+    .punch-label {
+        font-size: 14px;
+    }
+
+    .punch-sub {
+        font-size: 9px;
+    }
+
+
+    /* HISTÓRICO */
+
+    .history-list {
+        padding: 6px 11px;
+    }
+
+    .record {
+        gap: 8px;
+    }
+
+    .record-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .record-info strong {
+        font-size: 10px;
+    }
+
+    .record-info small {
+        font-size: 8px;
+    }
+
+    .record-time {
+        font-size: 11px;
+    }
+
+
+    /* RESUMO */
+
+    .summary-row {
+        padding: 12px 7px;
+        gap: 4px;
+    }
+
+    .summary-row .small {
+        font-size: 8px;
+    }
+
+    .summary-row strong {
+        font-size: 10px;
+    }
+
+
+    /* MENU */
+
+    .nav-item {
+        font-size: 8px;
+    }
+
+    .nav-item span {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =====================================================
+   CELULARES EXTRA PEQUENOS
+===================================================== */
+
+@media (max-width: 340px) {
+
+    .app-shell {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-info small {
+        letter-spacing: 0.4px;
+    }
+
+    .time {
+        font-size: 37px;
+    }
+
+    .clock-top {
+        gap: 4px;
+        font-size: 7px;
+    }
+
+    .clock-label {
+        font-size: 7px;
+    }
+
+    .summary-row {
+        padding: 11px 5px;
+    }
+
+    .summary-row strong {
+        font-size: 9px;
+    }
+
+    .bottom-nav {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+}
+
+
+/* =====================================================
+   TELAS GRANDES E MONITORES
+===================================================== */
+
+@media (min-width: 1200px) {
+
+    .app-shell {
+        max-width: 1000px;
+    }
+
+}
+
+
+/* =====================================================
+   ACESSIBILIDADE
+===================================================== */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* REDUZIR ANIMAÇÕES */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
