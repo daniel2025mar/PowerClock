@@ -3,18 +3,8 @@
   "version": "1.0.0",
   "description": "PowerClock - Controle de Ponto Inteligente",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "start": "node server.js"
   },
-  "keywords": [
-    "powerclock",
-    "controle-de-ponto"
-  ],
   "author": "PowerApps Systems",
-  "license": "ISC",
-  "type": "module",
-  "devDependencies": {
-    "vite": "^8.4.0"
-  }
+  "license": "ISC"
 }

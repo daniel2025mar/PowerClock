@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
 
-   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <meta name="theme-color" content="#111114">
 
@@ -26,29 +28,29 @@
 
             <div class="brand">
 
-    <div class="brand-mark">
+                <div class="brand-mark">
 
-        <img
-            src="Logotipo/logo.png"
-            alt="PowerClock"
-            class="brand-logo"
-        >
+                    <img
+                        src="Logotipo/logo.png"
+                        alt="PowerClock"
+                        class="brand-logo"
+                    >
 
-    </div>
+                </div>
 
-    <div class="brand-info">
+                <div class="brand-info">
 
-        <div class="brand-name">
-            <span>Power</span><b>Clock</b>
-        </div>
+                    <div class="brand-name">
+                        <span>Power</span><b>Clock</b>
+                    </div>
 
-        <small>
-            CONTROLE DE PONTO INTELIGENTE
-        </small>
+                    <small>
+                        CONTROLE DE PONTO INTELIGENTE
+                    </small>
 
-    </div>
+                </div>
 
-</div>
+            </div>
 
             <button class="icon-button"
                     aria-label="Notificações"
@@ -165,6 +167,155 @@
                         </span>
 
                     </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 GRÁFICO DE SALDO DA JORNADA
+            ====================================== -->
+
+            <section class="balance-card"
+                     id="balanceChartCard">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Saldo da jornada
+                        </h2>
+
+                        <p class="muted">
+                            Horas faltantes ou excedentes
+                        </p>
+
+                    </div>
+
+                    <span class="balance-status"
+                          id="balanceStatus">
+
+                        Em andamento
+
+                    </span>
+
+                </div>
+
+
+                <!-- VALOR DO SALDO -->
+
+                <div class="balance-display">
+
+                    <strong id="balanceChartValue">
+                        00h 00min
+                    </strong>
+
+                    <span id="balanceChartDescription">
+                        Saldo atual do dia
+                    </span>
+
+                </div>
+
+
+                <!-- GRÁFICO VISUAL -->
+
+                <div class="balance-graph">
+
+                    <div class="balance-graph-track"
+                         id="balanceGraphTrack">
+
+                        <div class="balance-graph-negative"
+                             id="balanceGraphNegative">
+
+                        </div>
+
+                        <div class="balance-graph-positive"
+                             id="balanceGraphPositive">
+
+                        </div>
+
+                        <div class="balance-graph-center">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LEGENDA -->
+
+                <div class="balance-legend">
+
+                    <div class="balance-legend-item">
+
+                        <span class="balance-legend-dot negative"></span>
+
+                        <span>
+                            Horas faltantes
+                        </span>
+
+                    </div>
+
+
+                    <div class="balance-legend-item">
+
+                        <span class="balance-legend-dot positive"></span>
+
+                        <span>
+                            Horas extras
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETALHAMENTO -->
+
+                <div class="balance-details">
+
+
+                    <div class="balance-detail-item">
+
+                        <span class="muted small">
+                            Jornada prevista
+                        </span>
+
+                        <strong id="expectedWorkTime">
+                            08h 00min
+                        </strong>
+
+                    </div>
+
+
+                    <div class="balance-detail-item">
+
+                        <span class="muted small">
+                            Realizado
+                        </span>
+
+                        <strong id="actualWorkTime">
+                            00h 00min
+                        </strong>
+
+                    </div>
+
+
+                    <div class="balance-detail-item">
+
+                        <span class="muted small">
+                            Saldo
+                        </span>
+
+                        <strong id="balanceDetailValue">
+                            00h 00min
+                        </strong>
+
+                    </div>
+
 
                 </div>
 

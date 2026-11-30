@@ -1,4 +1,3 @@
-
 /* =====================================================
    POWER CLOCK
    CONTROLE DE PONTO INTELIGENTE
@@ -52,16 +51,11 @@ body {
     min-width: 320px;
     min-height: 100vh;
     min-height: 100dvh;
-
     margin: 0;
-
     background: var(--bg);
     color: var(--text);
-
     font-family: 'Inter', system-ui, sans-serif;
-
     overflow-x: hidden;
-
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -74,9 +68,7 @@ body {
 .app-shell {
     width: 100%;
     max-width: 1000px;
-
     margin: 0 auto;
-
     padding: 24px 26px calc(120px + var(--safe-bottom));
 }
 
@@ -89,9 +81,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 8px 0 26px;
-
     border-bottom: 1px solid var(--border);
 }
 
@@ -103,40 +93,26 @@ body {
 .brand {
     display: flex;
     align-items: center;
-
     gap: 12px;
-
     min-width: 0;
 }
-
-
-/* ÁREA DA LOGO */
 
 .brand-mark {
     width: 48px;
     height: 48px;
-
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     position: relative;
 }
-
-
-/* IMAGEM DA LOGO */
 
 .brand-logo {
     width: 100%;
     height: 100%;
-
     display: block;
-
     object-fit: contain;
     object-position: center;
-
     flex-shrink: 0;
 }
 
@@ -149,7 +125,6 @@ body {
     font-size: 22px;
     letter-spacing: -1px;
     font-weight: 800;
-
     white-space: nowrap;
 }
 
@@ -161,9 +136,6 @@ body {
     color: var(--red2);
 }
 
-
-/* SUBTÍTULO */
-
 .brand-info {
     min-width: 0;
 }
@@ -171,11 +143,8 @@ body {
 .brand-info small {
     font-size: 8px;
     letter-spacing: 1.3px;
-
     color: var(--muted);
-
     display: block;
-
     margin-top: 2px;
 }
 
@@ -187,23 +156,14 @@ body {
 .icon-button {
     width: 40px;
     height: 40px;
-
     flex-shrink: 0;
-
     border: 1px solid var(--border);
-
     background: var(--panel);
-
     border-radius: 12px;
-
     color: white;
-
     font-size: 20px;
-
     position: relative;
-
     cursor: pointer;
-
     transition: 0.2s;
 }
 
@@ -215,19 +175,12 @@ body {
     transform: scale(0.96);
 }
 
-
-/* BOLINHA NOTIFICAÇÃO */
-
 .notification-dot {
     width: 7px;
     height: 7px;
-
     background: var(--red2);
-
     border-radius: 50%;
-
     position: absolute;
-
     right: 9px;
     top: 8px;
 }
@@ -239,43 +192,26 @@ body {
 
 .welcome {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
-
     gap: 12px;
-
     margin: 28px 0 22px;
 }
-
-
-/* IDENTIFICAÇÃO */
 
 .eyebrow {
     font-size: 10px;
     letter-spacing: 1.5px;
-
     color: var(--red2);
-
     font-weight: 700;
-
     margin-bottom: 8px;
 }
-
-
-/* TÍTULO */
 
 .welcome h1 {
     font-size: 25px;
     letter-spacing: -0.7px;
-
     margin-bottom: 7px;
-
     overflow-wrap: anywhere;
 }
-
-
-/* TEXTO AUXILIAR */
 
 .muted {
     color: var(--muted);
@@ -290,20 +226,13 @@ body {
 .avatar {
     width: 44px;
     height: 44px;
-
     flex-shrink: 0;
-
     background: #2a2023;
-
     border: 1px solid #54232a;
-
     color: #ff7784;
-
     border-radius: 50%;
-
     display: grid;
     place-items: center;
-
     font-weight: 700;
 }
 
@@ -319,40 +248,25 @@ body {
         #19191e 70%,
         #25171b
     );
-
     border: 1px solid #343039;
-
     border-radius: 22px;
-
     padding: 24px 26px;
-
     position: relative;
-
     overflow: hidden;
 }
 
-
-/* EFEITO DECORATIVO */
-
 .clock-card::after {
     content: "";
-
     position: absolute;
-
     width: 270px;
     height: 270px;
-
     border: 1px solid #e21b2d15;
-
     border-radius: 50%;
-
     right: -110px;
     top: -150px;
-
     box-shadow:
         0 0 0 35px #e21b2d08,
         0 0 0 70px #e21b2d05;
-
     pointer-events: none;
 }
 
@@ -364,45 +278,28 @@ body {
 .clock-top {
     font-size: 10px;
     letter-spacing: 1.5px;
-
     color: #c2c2ca;
-
     display: flex;
     align-items: center;
-
     gap: 8px;
-
     position: relative;
     z-index: 1;
 }
 
-
-/* INDICADOR ONLINE */
-
 .live-dot {
     width: 7px;
     height: 7px;
-
     flex-shrink: 0;
-
     border-radius: 50%;
-
     background: var(--green);
-
     box-shadow: 0 0 9px #42c987;
 }
 
-
-/* TEXTO AO VIVO */
-
 .clock-label {
     margin-left: auto;
-
     color: var(--green);
-
     font-size: 9px;
     letter-spacing: 0.8px;
-
     white-space: nowrap;
 }
 
@@ -413,19 +310,12 @@ body {
 
 .time {
     font-size: clamp(42px, 8vw, 66px);
-
     font-weight: 800;
-
     letter-spacing: 1px;
-
     margin: 13px 0 2px;
-
     font-variant-numeric: tabular-nums;
-
     white-space: nowrap;
-
     line-height: 1.15;
-
     position: relative;
     z-index: 1;
 }
@@ -437,9 +327,7 @@ body {
 
 .date {
     font-size: 13px;
-
     color: #c1c1c9;
-
     position: relative;
     z-index: 1;
 }
@@ -451,9 +339,7 @@ body {
 
 .clock-divider {
     height: 1px;
-
     background: var(--border);
-
     margin: 22px 0 17px;
 }
 
@@ -464,23 +350,14 @@ body {
 
 .clock-bottom {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
 }
 
-
-/* =====================================================
-   HORAS TRABALHADAS
-===================================================== */
-
 .clock-bottom strong {
     display: block;
-
     font-size: 20px;
-
     margin-top: 5px;
 }
 
@@ -491,42 +368,27 @@ body {
 
 .progress-wrap {
     width: min(280px, 48%);
-
     min-width: 0;
 }
 
-
-/* BARRA */
-
 .progress {
     height: 7px;
-
     background: #35353d;
-
     border-radius: 10px;
-
     overflow: hidden;
-
     margin-bottom: 8px;
 }
 
-
-/* PROGRESSO INTERNO */
-
 .progress span {
     display: block;
-
     height: 100%;
     width: 0;
-
     background: linear-gradient(
         90deg,
         var(--red),
         #ff6471
     );
-
     border-radius: 10px;
-
     transition: width 0.3s;
 }
 
@@ -546,21 +408,14 @@ body {
 
 .section-heading {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     margin: 27px 0 14px;
-
     gap: 10px;
 }
 
-
-/* TÍTULO */
-
 .section-heading h2 {
     font-size: 17px;
-
     margin-bottom: 5px;
 }
 
@@ -571,17 +426,11 @@ body {
 
 .status-pill {
     border: 1px solid #51252b;
-
     background: #2a171b;
-
     color: #ff7b86;
-
     border-radius: 999px;
-
     padding: 8px 11px;
-
     font-size: 10px;
-
     white-space: nowrap;
 }
 
@@ -601,50 +450,31 @@ body {
 
 .punch-button {
     width: 100%;
-
     min-height: 104px;
-
     border: 0;
-
     border-radius: 18px;
-
     background: linear-gradient(
         115deg,
         #e31b2d,
         #b90b20
     );
-
     color: white;
-
     display: flex;
-
     align-items: center;
-
     text-align: left;
-
     padding: 20px 22px;
-
     gap: 16px;
-
     box-shadow: 0 12px 26px #e21b2d24;
-
     cursor: pointer;
-
     transition:
         transform 0.15s,
         filter 0.15s;
 }
 
-
-/* EFEITO HOVER */
-
 .punch-button:hover {
     filter: brightness(1.08);
     transform: translateY(-1px);
 }
-
-
-/* EFEITO AO CLICAR */
 
 .punch-button:active {
     transform: scale(0.99);
@@ -658,16 +488,11 @@ body {
 .punch-icon {
     width: 52px;
     height: 52px;
-
     flex-shrink: 0;
-
     border-radius: 15px;
-
     background: #ffffff20;
-
     display: grid;
     place-items: center;
-
     font-size: 29px;
 }
 
@@ -679,33 +504,20 @@ body {
 .punch-content {
     display: flex;
     flex-direction: column;
-
     min-width: 0;
 }
 
-
-/* TEXTO PRINCIPAL */
-
 .punch-label {
     font-size: 17px;
-
     font-weight: 750;
-
     display: block;
 }
 
-
-/* TEXTO SECUNDÁRIO */
-
 .punch-sub {
     font-size: 11px;
-
     opacity: 0.8;
-
     display: block;
-
     margin-top: 5px;
-
     overflow-wrap: anywhere;
 }
 
@@ -716,15 +528,10 @@ body {
 
 .text-button {
     background: transparent;
-
     color: #ff6471;
-
     border: 0;
-
     font-size: 11px;
-
     cursor: pointer;
-
     transition: 0.2s;
 }
 
@@ -739,20 +546,11 @@ body {
 
 .history-card {
     background: var(--panel);
-
     border: 1px solid var(--border);
-
     border-radius: 18px;
-
     overflow: hidden;
-
     width: 100%;
 }
-
-
-/* =====================================================
-   LISTA DE REGISTROS
-===================================================== */
 
 .history-list {
     padding: 6px 18px;
@@ -765,34 +563,20 @@ body {
 
 .empty-state {
     text-align: center;
-
     padding: 27px 12px;
-
     color: var(--muted);
 }
 
-
-/* ÍCONE VAZIO */
-
 .empty-icon {
     font-size: 26px;
-
     color: #555560;
-
     margin-bottom: 8px;
 }
 
-
-/* MENSAGEM */
-
 .empty-state p {
     font-size: 12px;
-
     margin-bottom: 5px;
 }
-
-
-/* TEXTO AUXILIAR */
 
 .empty-state small {
     font-size: 10px;
@@ -805,92 +589,50 @@ body {
 
 .record {
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     padding: 14px 0;
-
     border-bottom: 1px solid var(--border);
 }
-
-
-/* ÚLTIMO ITEM */
 
 .record:last-child {
     border-bottom: 0;
 }
 
-
-/* =====================================================
-   ÍCONE DO REGISTRO
-===================================================== */
-
 .record-icon {
     width: 34px;
     height: 34px;
-
     flex-shrink: 0;
-
     border-radius: 10px;
-
     background: #28282f;
-
     display: grid;
     place-items: center;
-
     color: #ff6672;
 }
-
-
-/* =====================================================
-   INFORMAÇÕES DO REGISTRO
-===================================================== */
 
 .record-info {
     flex: 1;
     min-width: 0;
 }
 
-
-/* NOME DO REGISTRO */
-
 .record-info strong {
     font-size: 12px;
-
     display: block;
-
     overflow-wrap: anywhere;
 }
-
-
-/* DETALHES */
 
 .record-info small {
     font-size: 10px;
-
     color: var(--muted);
-
     display: block;
-
     overflow-wrap: anywhere;
 }
 
-
-/* =====================================================
-   HORÁRIO DO REGISTRO
-===================================================== */
-
 .record-time {
     font-weight: 700;
-
     font-variant-numeric: tabular-nums;
-
     font-size: 13px;
-
     white-space: nowrap;
-
     flex-shrink: 0;
 }
 
@@ -901,40 +643,23 @@ body {
 
 .summary-row {
     display: flex;
-
     justify-content: space-between;
-
     gap: 12px;
-
     padding: 16px 18px;
-
     background: #1d1d23;
-
     border-top: 1px solid var(--border);
 }
-
-
-/* =====================================================
-   ITENS RESUMO
-===================================================== */
 
 .summary-item {
     display: flex;
     flex-direction: column;
-
     min-width: 0;
 }
 
-
-/* VALORES */
-
 .summary-row strong {
     display: block;
-
     font-size: 13px;
-
     margin-top: 5px;
-
     overflow-wrap: anywhere;
 }
 
@@ -945,66 +670,38 @@ body {
 
 .bottom-nav {
     position: fixed;
-
     bottom: 0;
     left: 0;
     right: 0;
-
     background: #131317ed;
-
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-
     border-top: 1px solid var(--border);
-
     display: flex;
-
     justify-content: center;
-
     gap: clamp(20px, 7vw, 70px);
-
     padding: 12px 10px calc(12px + var(--safe-bottom));
-
     z-index: 100;
-
     width: 100%;
 }
 
-
-/* ITEM DO MENU */
-
 .nav-item {
     color: #777781;
-
     text-decoration: none;
-
     font-size: 10px;
-
     display: flex;
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 4px;
-
     min-width: 48px;
-
     flex: 0 1 auto;
-
     transition: color 0.2s;
 }
-
-
-/* ÍCONES */
 
 .nav-item span {
     font-size: 19px;
 }
-
-
-/* ITEM ATIVO */
 
 .nav-item.active {
     color: #ff4658;
@@ -1017,48 +714,27 @@ body {
 
 .toast {
     position: fixed;
-
     left: 50%;
-
     bottom: calc(95px + var(--safe-bottom));
-
     transform: translate(-50%, 20px);
-
     opacity: 0;
-
     pointer-events: none;
-
     background: #28282e;
-
     border: 1px solid #3b3b44;
-
     color: white;
-
     padding: 11px 16px;
-
     border-radius: 12px;
-
     font-size: 12px;
-
     transition: 0.25s;
-
     z-index: 200;
-
     white-space: normal;
-
     width: max-content;
-
     max-width: calc(100% - 32px);
-
     text-align: center;
 }
 
-
-/* TOAST VISÍVEL */
-
 .toast.show {
     opacity: 1;
-
     transform: translate(-50%, 0);
 }
 
@@ -1112,14 +788,9 @@ body {
 
 @media (max-width: 560px) {
 
-    /* CONTAINER */
-
     .app-shell {
         padding: 16px 16px calc(115px + var(--safe-bottom));
     }
-
-
-    /* CABEÇALHO */
 
     .topbar {
         padding: 5px 0 19px;
@@ -1132,7 +803,6 @@ body {
     .brand-mark {
         width: 42px;
         height: 42px;
-
         border-radius: 12px;
     }
 
@@ -1154,12 +824,8 @@ body {
     .icon-button {
         width: 38px;
         height: 38px;
-
         border-radius: 11px;
     }
-
-
-    /* BOAS-VINDAS */
 
     .welcome {
         margin: 22px 0 17px;
@@ -1184,9 +850,6 @@ body {
         width: 40px;
         height: 40px;
     }
-
-
-    /* RELÓGIO */
 
     .clock-card {
         padding: 19px 17px;
@@ -1214,15 +877,9 @@ body {
         font-size: 12px;
     }
 
-
-    /* DIVISÓRIA */
-
     .clock-divider {
         margin: 18px 0 15px;
     }
-
-
-    /* INFORMAÇÕES */
 
     .clock-bottom {
         align-items: center;
@@ -1233,9 +890,6 @@ body {
         font-size: 18px;
     }
 
-
-    /* PROGRESSO */
-
     .progress-wrap {
         width: 46%;
     }
@@ -1244,9 +898,6 @@ body {
         height: 6px;
         margin-bottom: 6px;
     }
-
-
-    /* SEÇÕES */
 
     .section-heading {
         margin-top: 23px;
@@ -1258,32 +909,22 @@ body {
         font-size: 16px;
     }
 
-
-    /* STATUS */
-
     .status-pill {
         font-size: 9px;
         padding: 7px 9px;
     }
 
-
-    /* BOTÃO PONTO */
-
     .punch-button {
         min-height: 88px;
         padding: 15px;
-
         gap: 12px;
-
         border-radius: 16px;
     }
 
     .punch-icon {
         width: 44px;
         height: 44px;
-
         border-radius: 13px;
-
         font-size: 25px;
     }
 
@@ -1295,9 +936,6 @@ body {
         font-size: 10px;
         line-height: 1.4;
     }
-
-
-    /* HISTÓRICO */
 
     .history-card {
         border-radius: 15px;
@@ -1315,7 +953,6 @@ body {
     .record-icon {
         width: 32px;
         height: 32px;
-
         border-radius: 9px;
     }
 
@@ -1330,9 +967,6 @@ body {
     .record-time {
         font-size: 12px;
     }
-
-
-    /* RESUMO */
 
     .summary-row {
         gap: 6px;
@@ -1353,21 +987,15 @@ body {
         margin-top: 5px;
     }
 
-
-    /* MENU INFERIOR */
-
     .bottom-nav {
         gap: 0;
-
         justify-content: space-around;
-
         padding: 11px 5px calc(10px + var(--safe-bottom));
     }
 
     .nav-item {
         min-width: 0;
         flex: 1;
-
         font-size: 9px;
         gap: 4px;
     }
@@ -1375,9 +1003,6 @@ body {
     .nav-item span {
         font-size: 20px;
     }
-
-
-    /* NOTIFICAÇÃO */
 
     .toast {
         bottom: calc(85px + var(--safe-bottom));
@@ -1399,9 +1024,6 @@ body {
         padding-left: 12px;
         padding-right: 12px;
     }
-
-
-    /* MARCA */
 
     .brand {
         gap: 7px;
@@ -1431,9 +1053,6 @@ body {
         height: 35px;
     }
 
-
-    /* BOAS-VINDAS */
-
     .welcome h1 {
         font-size: 19px;
     }
@@ -1446,9 +1065,6 @@ body {
         width: 36px;
         height: 36px;
     }
-
-
-    /* RELÓGIO */
 
     .clock-card {
         padding: 17px 14px;
@@ -1483,9 +1099,6 @@ body {
         width: 43%;
     }
 
-
-    /* SEÇÕES */
-
     .section-heading h2 {
         font-size: 15px;
     }
@@ -1494,9 +1107,6 @@ body {
         font-size: 8px;
         padding: 6px 8px;
     }
-
-
-    /* REGISTRO */
 
     .punch-button {
         padding: 13px;
@@ -1517,9 +1127,6 @@ body {
     .punch-sub {
         font-size: 9px;
     }
-
-
-    /* HISTÓRICO */
 
     .history-list {
         padding: 6px 11px;
@@ -1546,9 +1153,6 @@ body {
         font-size: 11px;
     }
 
-
-    /* RESUMO */
-
     .summary-row {
         padding: 12px 7px;
         gap: 4px;
@@ -1561,9 +1165,6 @@ body {
     .summary-row strong {
         font-size: 10px;
     }
-
-
-    /* MENU */
 
     .nav-item {
         font-size: 8px;
@@ -1656,9 +1257,6 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-
-/* REDUZIR ANIMAÇÕES */
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -1668,6 +1266,348 @@ a {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+
+}
+
+
+/* =====================================================
+   GRÁFICO DE SALDO DA JORNADA
+===================================================== */
+
+.balance-card {
+    width: 100%;
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(145deg, #19191f, #17171c);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.balance-card .section-heading {
+    margin: 0 0 18px;
+}
+
+.balance-card .section-heading h2 {
+    margin-bottom: 5px;
+}
+
+.balance-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border: 1px solid #34343c;
+    border-radius: 999px;
+    background: #25252c;
+    color: #c5c5ce;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.balance-status.negative {
+    color: #ff6877;
+    background: #351a20;
+    border-color: #63303a;
+}
+
+.balance-status.positive {
+    color: #55d99a;
+    background: #173126;
+    border-color: #28583f;
+}
+
+.balance-status.neutral {
+    color: #c5c5ce;
+    background: #25252c;
+    border-color: #34343c;
+}
+
+.balance-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 7px;
+    margin: 4px 0 22px;
+}
+
+.balance-display strong {
+    color: var(--text);
+    font-size: clamp(28px, 6vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.balance-display strong.negative {
+    color: var(--red2);
+}
+
+.balance-display strong.positive {
+    color: var(--green);
+}
+
+.balance-display strong.neutral {
+    color: var(--text);
+}
+
+.balance-display span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ÁREA DO GRÁFICO */
+
+.balance-graph {
+    width: 100%;
+    padding: 4px 0;
+    margin-bottom: 15px;
+}
+
+.balance-graph-track {
+    position: relative;
+    width: 100%;
+    height: 18px;
+    background: #303038;
+    border: 1px solid #3b3b44;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+
+/* BARRA NEGATIVA */
+
+.balance-graph-negative {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 50%;
+    width: 0;
+    background: linear-gradient(90deg, #a80d20, #ef3346);
+    border-radius: 999px 0 0 999px;
+    transition: width 0.4s ease;
+}
+
+
+/* BARRA POSITIVA */
+
+.balance-graph-positive {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    background: linear-gradient(90deg, #35b878, #53dfa0);
+    border-radius: 0 999px 999px 0;
+    transition: width 0.4s ease;
+}
+
+
+/* MARCADOR CENTRAL - ZERO */
+
+.balance-graph-center {
+    position: absolute;
+    z-index: 2;
+    top: -3px;
+    bottom: -3px;
+    left: 50%;
+    width: 3px;
+    background: #f5f5f7;
+    border-radius: 4px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px #ffffff45;
+}
+
+
+/* LEGENDA */
+
+.balance-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.balance-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.balance-legend-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.balance-legend-dot.negative {
+    background: var(--red2);
+    box-shadow: 0 0 7px #ff344640;
+}
+
+.balance-legend-dot.positive {
+    background: var(--green);
+    box-shadow: 0 0 7px #42c98740;
+}
+
+
+/* DETALHAMENTO */
+
+.balance-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.balance-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.balance-detail-item strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.balance-detail-item strong.negative {
+    color: var(--red2);
+}
+
+.balance-detail-item strong.positive {
+    color: var(--green);
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE DO GRÁFICO
+===================================================== */
+
+@media (max-width: 560px) {
+
+    .balance-card {
+        margin-top: 20px;
+        padding: 17px 15px;
+        border-radius: 17px;
+    }
+
+    .balance-card .section-heading {
+        margin: 0 0 16px;
+        gap: 8px;
+    }
+
+    .balance-card .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .balance-status {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .balance-display {
+        margin: 2px 0 20px;
+    }
+
+    .balance-display strong {
+        font-size: clamp(27px, 8vw, 34px);
+    }
+
+    .balance-display span {
+        font-size: 10px;
+    }
+
+    .balance-graph-track {
+        height: 15px;
+    }
+
+    .balance-legend {
+        gap: 8px;
+        margin-bottom: 17px;
+    }
+
+    .balance-legend-item {
+        gap: 6px;
+        font-size: 9px;
+    }
+
+    .balance-details {
+        gap: 6px;
+        padding-top: 14px;
+    }
+
+    .balance-detail-item .small {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .balance-detail-item strong {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .balance-card {
+        padding: 15px 12px;
+    }
+
+    .balance-card .section-heading h2 {
+        font-size: 15px;
+    }
+
+    .balance-status {
+        font-size: 8px;
+        padding: 6px 7px;
+    }
+
+    .balance-display strong {
+        font-size: 27px;
+    }
+
+    .balance-legend-item {
+        font-size: 8px;
+    }
+
+    .balance-detail-item strong {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 340px) {
+
+    .balance-card {
+        padding: 14px 10px;
+    }
+
+    .balance-details {
+        gap: 4px;
+    }
+
+    .balance-detail-item .small {
+        font-size: 8px;
+    }
+
+    .balance-detail-item strong {
+        font-size: 9px;
     }
 
 }
