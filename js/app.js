@@ -27,3 +27,39 @@ function atualizarRelogio() {
 atualizarRelogio();
 
 setInterval(atualizarRelogio, 1000);
+
+/* =====================================================
+   DATA ATUAL
+===================================================== */
+
+function atualizarData() {
+
+    const elementoData = document.getElementById("currentDate");
+
+    if (!elementoData) return;
+
+    const agora = new Date();
+
+    const opcoes = {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    };
+
+    const dataFormatada = agora.toLocaleDateString(
+        "pt-BR",
+        opcoes
+    );
+
+    elementoData.textContent =
+        dataFormatada.charAt(0).toUpperCase() +
+        dataFormatada.slice(1);
+}
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+atualizarData();
