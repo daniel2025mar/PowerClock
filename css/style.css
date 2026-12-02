@@ -1,3 +1,4 @@
+
 /* =====================================================
    POWER CLOCK
    CONTROLE DE PONTO INTELIGENTE
@@ -25,6 +26,8 @@
     --green: #42c987;
 
     --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    --header-height: 83px;
 }
 
 
@@ -44,6 +47,7 @@ html {
     overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 15px);
 }
 
 body {
@@ -69,20 +73,37 @@ body {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 24px 26px calc(120px + var(--safe-bottom));
+
+    /* Espaço para o cabeçalho fixo */
+    padding: calc(var(--header-height) + 24px) 26px calc(120px + var(--safe-bottom));
 }
 
 
 /* =====================================================
-   CABEÇALHO
+   CABEÇALHO FIXO
 ===================================================== */
 
 .topbar {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 1000px;
+
+    height: var(--header-height);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 0 26px;
+
+    padding: 8px 26px;
+
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
+
+    z-index: 1000;
 }
 
 
@@ -745,8 +766,12 @@ body {
 
 @media (min-width: 760px) {
 
+    :root {
+        --header-height: 83px;
+    }
+
     .app-shell {
-        padding-top: 28px;
+        padding-top: calc(var(--header-height) + 28px);
     }
 
     .punch-button {
@@ -765,6 +790,15 @@ body {
 ===================================================== */
 
 @media (max-width: 759px) {
+
+    :root {
+        --header-height: 75px;
+    }
+
+    .topbar {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
 
     .app-shell {
         padding-left: 20px;
@@ -788,12 +822,16 @@ body {
 
 @media (max-width: 560px) {
 
+    :root {
+        --header-height: 70px;
+    }
+
     .app-shell {
-        padding: 16px 16px calc(115px + var(--safe-bottom));
+        padding: calc(var(--header-height) + 16px) 16px calc(115px + var(--safe-bottom));
     }
 
     .topbar {
-        padding: 5px 0 19px;
+        padding: 5px 16px;
     }
 
     .brand {
