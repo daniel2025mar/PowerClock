@@ -1,575 +1,503 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#101014">
 
-    <meta name="theme-color" content="#111114">
+    <title>Login | PowerClock</title>
 
-    <title>PowerClock | Controle de Ponto Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
+        html {
+            min-height: 100%;
+            background: #101014;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding:
+                max(20px, env(safe-area-inset-top))
+                20px
+                max(20px, env(safe-area-inset-bottom));
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(139, 0, 0, 0.22),
+                    transparent 45%
+                ),
+                #101014;
+
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 410px;
+            margin: auto;
+        }
+
+        .login-card {
+            width: 100%;
+            padding: 34px 28px;
+            background: #19191f;
+            border: 1px solid #303038;
+            border-radius: 22px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+        }
+
+        /* LOGOTIPO */
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 105px;
+            height: 105px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .brand h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand h1 span {
+            color: #d00000;
+        }
+
+        .brand p {
+            margin-top: 8px;
+            color: #92929e;
+            font-size: 13px;
+        }
+
+        /* BOAS-VINDAS */
+
+        .welcome {
+            margin-bottom: 27px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #92929e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* CAMPOS */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #dedee5;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .form-group input {
+            display: block;
+            width: 100%;
+            height: 55px;
+            padding: 0 16px;
+
+            border: 1px solid #383840;
+            border-radius: 12px;
+            outline: none;
+
+            background: #111116;
+            color: #fff;
+
+            font-family: inherit;
+            font-size: 16px;
+
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #a00000;
+            box-shadow: 0 0 0 3px rgba(160, 0, 0, 0.13);
+        }
+
+        .form-group input::placeholder {
+            color: #686873;
+            font-size: 14px;
+        }
+
+        .password-input {
+            padding-right: 55px !important;
+        }
+
+        /* MOSTRAR SENHA */
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 13px;
+            transform: translateY(-50%);
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+
+            color: #92929e;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        .toggle-password:active {
+            background: #292930;
+        }
+
+        /* ERRO */
+
+        .error-message {
+            display: none;
+            margin: -3px 0 17px;
+            padding: 13px;
+
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 10px;
+
+            background: rgba(220, 38, 38, 0.10);
+            color: #ff7777;
+
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* BOTÃO */
+
+        .login-button {
+            width: 100%;
+            min-height: 55px;
+            margin-top: 5px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #a80000, #d00000);
+            color: #fff;
+
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
+        }
+
+        /* RODAPÉ */
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            color: #777782;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .footer strong {
+            color: #b5b5bf;
+            font-weight: 600;
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 480px) {
+            body {
+                align-items: center;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .login-container {
+                max-width: 100%;
+            }
+
+            .login-card {
+                padding: 30px 23px;
+                border-radius: 20px;
+            }
+
+            .brand {
+                margin-bottom: 29px;
+            }
+
+            .brand-logo {
+                width: 92px;
+                height: 92px;
+            }
+
+            .brand h1 {
+                font-size: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .form-group input {
+                height: 56px;
+            }
+
+            .login-button {
+                min-height: 56px;
+                font-size: 15px;
+            }
+        }
+
+        /* TELAS PEQUENAS */
+
+        @media (max-height: 700px) {
+            body {
+                align-items: flex-start;
+            }
+
+            .login-card {
+                padding-top: 22px;
+                padding-bottom: 22px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .brand-logo {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 10px;
+            }
+
+            .welcome {
+                margin-bottom: 19px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .footer {
+                margin-top: 19px;
+            }
+        }
+
+        /* DESKTOP */
+
+        @media (min-width: 768px) {
+            .login-card {
+                padding: 40px 34px;
+            }
+
+            .login-button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 22px rgba(190, 0, 0, 0.25);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="app-shell">
+    <main class="login-container">
 
-        <!-- =========================================
-             CABEÇALHO
-        ========================================== -->
-
-        <header class="topbar">
+        <section class="login-card">
 
             <div class="brand">
 
-                <div class="brand-mark">
+                <img
+                    src="Logotipo/logo.png"
+                    alt="PowerClock"
+                    class="brand-logo"
+                >
 
-                    <img
-                        src="Logotipo/logo.png"
-                        alt="PowerClock"
-                        class="brand-logo"
+                <h1>Power<span>Clock</span></h1>
+
+                <p>Controle de ponto inteligente</p>
+
+            </div>
+
+            <div class="welcome">
+
+                <h2>Bem-vindo de volta!</h2>
+
+                <p>
+                    Entre com suas credenciais para acessar o sistema.
+                </p>
+
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="username">Usuário</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
                     >
 
                 </div>
 
-                <div class="brand-info">
+                <div class="form-group">
 
-                    <div class="brand-name">
-                        <span>Power</span><b>Clock</b>
-                    </div>
+                    <label for="password">Senha</label>
 
-                    <small>
-                        CONTROLE DE PONTO INTELIGENTE
-                    </small>
+                    <div class="input-wrapper">
 
-                </div>
+                        <input
+                            type="password"
+                            id="password"
+                            class="password-input"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
 
-            </div>
-
-            <button class="icon-button"
-                    aria-label="Notificações"
-                    title="Notificações">
-
-                ♧
-
-                <span class="notification-dot"></span>
-
-            </button>
-
-        </header>
-
-
-        <!-- =========================================
-             CONTEÚDO PRINCIPAL
-        ========================================== -->
-
-        <main>
-
-
-            <!-- =====================================
-                 REGISTRO DE PONTO
-                 PRIMEIRA SEÇÃO DA TELA
-            ====================================== -->
-
-            <section class="punch-section">
-
-                <section class="section-heading">
-
-                    <div>
-
-                        <h2>
-                            Registrar ponto
-                        </h2>
-
-                        <p class="muted">
-                            Seus registros de hoje
-                        </p>
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Mostrar senha"
+                        >◉</button>
 
                     </div>
 
-                    <span class="status-pill"
-                          id="nextStatus">
-
-                        Próximo: Entrada
-
-                    </span>
-
-                </section>
-
-
-                <section class="punch-grid"
-                         id="punchGrid">
-
-                    <button class="punch-button primary"
-                            id="punchButton">
-
-                        <span class="punch-icon">
-                            ◷
-                        </span>
-
-                        <span class="punch-content">
-
-                            <span class="punch-label"
-                                  id="punchLabel">
-
-                                Registrar entrada
-
-                            </span>
-
-                            <span class="punch-sub"
-                                  id="punchSub">
-
-                                Toque para marcar seu horário
-
-                            </span>
-
-                        </span>
-
-                    </button>
-
-                </section>
-
-            </section>
-
-
-            <!-- =====================================
-                 BOAS-VINDAS
-            ====================================== -->
-
-            <section class="welcome">
-
-                <div>
-
-                    <p class="eyebrow">
-                        PAINEL DO COLABORADOR
-                    </p>
-
-                    <h1>
-                        Olá,
-                        <span id="employeeName">
-                            Colaborador
-                        </span>
-                    </h1>
-
-                    <p class="muted">
-                        Confira sua jornada e registre seu ponto.
-                    </p>
-
                 </div>
 
-                <div class="avatar">
-                    C
+                <div class="error-message" id="errorMessage">
+                    Usuário ou senha incorretos. Verifique suas informações.
                 </div>
 
-            </section>
-
-
-            <!-- =====================================
-                 CARD DO RELÓGIO
-            ====================================== -->
-
-            <section class="clock-card">
-
-                <div class="clock-top">
-
-                    <span class="live-dot"></span>
-
-                    HORÁRIO LOCAL
-
-                    <span class="clock-label">
-                        ● AO VIVO
-                    </span>
-
-                </div>
-
-
-                <div class="time" id="currentTime">
-                    00:00:00
-                </div>
-
-
-                <div class="date" id="currentDate">
-                    --
-                </div>
-
-
-                <div class="clock-divider"></div>
-
-
-                <div class="clock-bottom">
-
-                    <div class="worked-container">
-
-                        <span class="muted small">
-                            Jornada de hoje
-                        </span>
-
-                        <strong id="workedTime">
-                            00h 00min
-                        </strong>
-
-                    </div>
-
-
-                    <div class="progress-wrap">
-
-                        <div class="progress">
-
-                            <span id="progressBar"></span>
-
-                        </div>
-
-                        <span class="small muted"
-                              id="progressText">
-
-                            0% da jornada
-
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =====================================
-                 GRÁFICO DE SALDO DA JORNADA
-            ====================================== -->
-
-            <section class="balance-card"
-                     id="balanceChartCard">
-
-                <div class="section-heading">
-
-                    <div>
-
-                        <h2>
-                            Saldo da jornada
-                        </h2>
-
-                        <p class="muted">
-                            Horas faltantes ou excedentes
-                        </p>
-
-                    </div>
-
-                    <span class="balance-status"
-                          id="balanceStatus">
-
-                        Em andamento
-
-                    </span>
-
-                </div>
-
-
-                <!-- VALOR DO SALDO -->
-
-                <div class="balance-display">
-
-                    <strong id="balanceChartValue">
-                        00h 00min
-                    </strong>
-
-                    <span id="balanceChartDescription">
-                        Saldo atual do dia
-                    </span>
-
-                </div>
-
-
-                <!-- GRÁFICO VISUAL -->
-
-                <div class="balance-graph">
-
-                    <div class="balance-graph-track"
-                         id="balanceGraphTrack">
-
-                        <div class="balance-graph-negative"
-                             id="balanceGraphNegative">
-
-                        </div>
-
-                        <div class="balance-graph-positive"
-                             id="balanceGraphPositive">
-
-                        </div>
-
-                        <div class="balance-graph-center">
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- LEGENDA -->
-
-                <div class="balance-legend">
-
-                    <div class="balance-legend-item">
-
-                        <span class="balance-legend-dot negative"></span>
-
-                        <span>
-                            Horas faltantes
-                        </span>
-
-                    </div>
-
-
-                    <div class="balance-legend-item">
-
-                        <span class="balance-legend-dot positive"></span>
-
-                        <span>
-                            Horas extras
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- DETALHAMENTO -->
-
-                <div class="balance-details">
-
-
-                    <div class="balance-detail-item">
-
-                        <span class="muted small">
-                            Jornada prevista
-                        </span>
-
-                        <strong id="expectedWorkTime">
-                            08h 00min
-                        </strong>
-
-                    </div>
-
-
-                    <div class="balance-detail-item">
-
-                        <span class="muted small">
-                            Realizado
-                        </span>
-
-                        <strong id="actualWorkTime">
-                            00h 00min
-                        </strong>
-
-                    </div>
-
-
-                    <div class="balance-detail-item">
-
-                        <span class="muted small">
-                            Saldo
-                        </span>
-
-                        <strong id="balanceDetailValue">
-                            00h 00min
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-            </section>
-
-
-            <!-- =====================================
-                 RESUMO DO DIA
-            ====================================== -->
-
-            <section class="section-heading history-heading">
-
-                <div>
-
-                    <h2>
-                        Resumo de hoje
-                    </h2>
-
-                    <p class="muted">
-                        Acompanhe os registros realizados
-                    </p>
-
-                </div>
-
-                <button class="text-button"
-                        id="clearDay">
-
-                    Limpar teste
-
+                <button type="submit" class="login-button">
+                    Entrar no sistema
                 </button>
 
-            </section>
+            </form>
 
+            <div class="footer">
+                Desenvolvido por <strong>PowerApps Systems</strong><br>
+                PowerClock &copy; 2026
+            </div>
 
-            <!-- =====================================
-                 HISTÓRICO
-            ====================================== -->
+        </section>
 
-            <section class="history-card">
+    </main>
 
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const errorMessage = document.getElementById('errorMessage');
+        const togglePassword = document.getElementById('togglePassword');
 
-                <div class="history-list"
-                     id="historyList">
+        togglePassword.addEventListener('click', () => {
 
+            const mostrar = password.type === 'password';
 
-                    <div class="empty-state">
+            password.type = mostrar ? 'text' : 'password';
 
-                        <div class="empty-icon">
-                            ◷
-                        </div>
+            togglePassword.textContent = mostrar ? '◎' : '◉';
 
-                        <p>
-                            Você ainda não registrou nenhum ponto hoje.
-                        </p>
+            togglePassword.setAttribute(
+                'aria-label',
+                mostrar ? 'Ocultar senha' : 'Mostrar senha'
+            );
 
-                        <small>
-                            Seu primeiro registro aparecerá aqui.
-                        </small>
+        });
 
-                    </div>
+        loginForm.addEventListener('submit', (event) => {
 
+            event.preventDefault();
 
-                </div>
+            const usuario = username.value.trim();
+            const senha = password.value;
 
+            if (usuario === 'admin' && senha === '123') {
 
-                <!-- RESUMO INFERIOR -->
+                sessionStorage.setItem(
+                    'powerclock_autenticado',
+                    'true'
+                );
 
-                <div class="summary-row">
+                window.location.href = 'painel.html';
 
+            } else {
 
-                    <div class="summary-item">
+                errorMessage.style.display = 'block';
 
-                        <span class="muted small">
-                            Registros
-                        </span>
+                password.value = '';
 
-                        <strong id="recordCount">
-                            0 de 4
-                        </strong>
+                password.focus();
 
-                    </div>
+            }
 
+        });
 
-                    <div class="summary-item">
+        username.addEventListener('input', () => {
+            errorMessage.style.display = 'none';
+        });
 
-                        <span class="muted small">
-                            Horas trabalhadas
-                        </span>
-
-                        <strong id="workedSummary">
-                            00h 00min
-                        </strong>
-
-                    </div>
-
-
-                    <div class="summary-item">
-
-                        <span class="muted small">
-                            Saldo estimado
-                        </span>
-
-                        <strong id="balance">
-                            --
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-            </section>
-
-
-        </main>
-
-
-        <!-- =========================================
-             MENU INFERIOR
-        ========================================== -->
-
-        <nav class="bottom-nav">
-
-
-            <a class="nav-item active"
-               href="#">
-
-                <span>⌂</span>
-
-                Início
-
-            </a>
-
-
-            <a class="nav-item"
-               href="#historyList">
-
-                <span>◷</span>
-
-                Meu ponto
-
-            </a>
-
-
-            <a class="nav-item"
-               href="#">
-
-                <span>▤</span>
-
-                Histórico
-
-            </a>
-
-
-            <a class="nav-item"
-               href="#">
-
-                <span>⚙</span>
-
-                Perfil
-
-            </a>
-
-
-        </nav>
-
-
-    </div>
-
-
-    <!-- =========================================
-         MENSAGEM TEMPORÁRIA
-    ========================================== -->
-
-    <div class="toast"
-         id="toast"
-         role="status">
-
-    </div>
-
-
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================== -->
-
-    <script src="js/app.js"></script>
-
+        password.addEventListener('input', () => {
+            errorMessage.style.display = 'none';
+        });
+    </script>
 
 </body>
-
 </html>
